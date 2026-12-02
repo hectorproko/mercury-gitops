@@ -9,7 +9,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/parameters/userAssignedIdentityID
-        value: "PASTE-aks_keyvault_secrets_provider_client_id-OUTPUT"
+        value: "e017501b-184c-4f1f-9bc6-1b93d3effe06"
       - op: replace
         path: /spec/parameters/tenantId
-        value: "PASTE-YOUR-TENANT-ID"
+        value: "a333a3f6-84da-43a1-95b5-f08be9861d14"
