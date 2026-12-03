@@ -13,3 +13,11 @@ patches:
       - op: replace
         path: /spec/parameters/tenantId
         value: "a333a3f6-84da-43a1-95b5-f08be9861d14"
+  # NEW: the real storage account in the backup destination
+  - target:
+      kind: ObjectStore
+      name: customer1-objectstore
+    patch: |-
+      - op: replace
+        path: /spec/configuration/destinationPath
+        value: "https://mercurybackupsstaginghar.blob.core.windows.net/customer1"
