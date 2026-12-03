@@ -1,40 +1,29 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  # name: customer1-db
-  name: customer1-db2          # NEW name: the restored server must not write into the backup it reads from
-
+  name: customer1-db2
 spec:
   instances: 3
-
-  # bootstrap:
-  #   initdb:
-  #     database: app
-  #     owner: app
-  #     secret:
-  #       name: customer1-db-credentials
-
   bootstrap:
-    recovery:                  # instead of initdb: build from a backup
+    recovery:
       database: app
       owner: app
-      source: source           # the externalClusters entry below
+      source: source
       secret:
         name: customer1-db-credentials
-
+      recoveryTarget:                  # NEW
+        backupID: 20261203T194524      # NEW: the backup whose WAL files are all in Azure
   externalClusters:
     - name: source
       plugin:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: customer1-objectstore
-          serverName: customer1-db   # the OLD cluster's folder in the container
-
+          serverName: customer1-db
   storage:
     size: 1Gi
-
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
-        barmanObjectName: customer1-objectstore   # new WAL goes to folder customer1-db2
+        barmanObjectName: customer1-objectstore
