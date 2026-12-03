@@ -9,7 +9,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/parameters/userAssignedIdentityID
-        value: "e017501b-184c-4f1f-9bc6-1b93d3effe06"
+        value: "ce0f3904-bbfb-4c05-ace2-0c6e9b412770"
       - op: replace
         path: /spec/parameters/tenantId
         value: "a333a3f6-84da-43a1-95b5-f08be9861d14"
