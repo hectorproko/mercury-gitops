@@ -9,7 +9,6 @@ spec:
     initdb:
       database: app
       owner: app
-      source: source
       secret:
         name: customer1-db-credentials
 
