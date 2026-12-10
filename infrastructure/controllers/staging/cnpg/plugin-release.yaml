@@ -7,6 +7,9 @@ spec:
   interval: 30m
   targetNamespace: cnpg-system    # installed next to the CNPG operator
   releaseName: cnpg-plugin-barman-cloud
+  dependsOn:                        # NEW: fixes his "barman-cloud-tls not found" race on fresh clusters
+  - name: cert-manager
+  - name: cnpg
   chart:
     spec:
       chart: plugin-barman-cloud
