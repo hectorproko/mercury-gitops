@@ -17,9 +17,12 @@ spec:
 
     spec:
       securityContext:
+        runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
 
       containers:
         - name: n8n
@@ -27,6 +30,10 @@ spec:
 
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
 
           envFrom:
             - configMapRef:
@@ -44,6 +51,10 @@ spec:
             - mountPath: /mnt/secrets-store
               name: secrets-store
               readOnly: true
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /home/node/.cache
+              name: cache
 
       restartPolicy: Always
 
@@ -57,3 +68,7 @@ spec:
             readOnly: true
             volumeAttributes:
               secretProviderClass: customer1-secrets
+        - name: tmp
+          emptyDir: {}
+        - name: cache
+          emptyDir: {}
