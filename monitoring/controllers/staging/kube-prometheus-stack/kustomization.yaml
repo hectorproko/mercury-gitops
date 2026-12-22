@@ -13,11 +13,11 @@ patches:
     patch: |-
       - op: replace
         path: /spec/parameters/userAssignedIdentityID
-        value: "50d3add1-15dd-45e5-b27d-3db41b01845e"
+        value: "97daf0f6-d78b-40f7-bbfa-2de64e1a33e0"
       - op: replace
         path: /spec/parameters/tenantId
         value: "a333a3f6-84da-43a1-95b5-f08be9861d14"
-
+s
 configMapGenerator:
   - name: kube-prometheus-stack-values
     namespace: flux-system
